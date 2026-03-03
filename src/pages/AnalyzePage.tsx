@@ -4,6 +4,8 @@ import { Sparkles, Building2, Briefcase, FileText } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 import { extractSkills } from '../utils/skillExtractor';
 import { generateChecklist, generate7DayPlan, generateQuestions, calculateReadinessScore } from '../utils/analysisEngine';
+import { generateCompanyIntel } from '../utils/companyIntel';
+import { generateRoundMapping } from '../utils/roundMapping';
 import { saveAnalysis, generateId } from '../utils/storageService';
 import type { AnalysisResult } from '../types/analysis';
 
@@ -31,6 +33,11 @@ export const AnalyzePage: React.FC = () => {
     const questions = generateQuestions(extractedSkills);
     const readinessScore = calculateReadinessScore(extractedSkills, company, role, jdText);
 
+    // Generate company intel and round mapping
+    const companyIntel = generateCompanyIntel(company, jdText);
+    const companySize = companyIntel?.size || 'startup';
+    const roundMapping = generateRoundMapping(companySize, extractedSkills);
+
     // Create result
     const result: AnalysisResult = {
       id: generateId(),
@@ -43,6 +50,8 @@ export const AnalyzePage: React.FC = () => {
       plan,
       questions,
       readinessScore,
+      companyIntel: companyIntel || undefined,
+      roundMapping,
     };
 
     // Save to localStorage

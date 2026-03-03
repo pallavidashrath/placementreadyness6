@@ -33,6 +33,24 @@ export interface SkillConfidenceMap {
   [skill: string]: SkillConfidence;
 }
 
+export type CompanySize = 'startup' | 'mid' | 'enterprise';
+
+export interface CompanyIntel {
+  name: string;
+  industry: string;
+  size: CompanySize;
+  sizeLabel: string;
+  hiringFocus: string;
+}
+
+export interface RoundMapping {
+  round: number;
+  title: string;
+  description: string;
+  whyItMatters: string;
+  focusAreas: string[];
+}
+
 export interface AnalysisResult {
   id: string;
   createdAt: string;
@@ -46,6 +64,8 @@ export interface AnalysisResult {
   readinessScore: number;
   skillConfidenceMap?: SkillConfidenceMap;
   adjustedScore?: number;
+  companyIntel?: CompanyIntel;
+  roundMapping?: RoundMapping[];
 }
 
 export interface HistoryEntry extends AnalysisResult {}
